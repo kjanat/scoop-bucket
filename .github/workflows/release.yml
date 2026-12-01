@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { ref: master, persist-credentials: false }
       - name: Verify and publish the prepared manifest
-        uses: kjanat/beepboop/actions/publish-manifest@aed3820147c0faac531b2787cbe9f13f14a2b4b8
+        uses: kjanat/beepboop/actions/publish-manifest@13be515e49b5a7fb6f3f9d87e16cf0bf7430885b
         with:
           source_repository_id: ${{ inputs.source_repository_id }}
           release_id: ${{ inputs.release_id }}
