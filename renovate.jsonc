@@ -8,7 +8,7 @@
             "customType": "regex",
             "description": "Track each Scoop version and its Windows release assets, including versioned extraction directories.",
             "managerFilePatterns": [
-                "/^bucket/(envctl|fsql|kprint|rshellcheck|runner|shellcheck|svg)\\.json$/"
+                "/^bucket/(actionlint|envctl|fsql|kprint|rshellcheck|runner|shellcheck|svg)\\.json$/"
             ],
             "matchStrings": [
                 "\"version\": \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\",\\s+\"homepage\": \"https://github\\.com/(?<depName>[\\w-]+/[\\w-]+)\"",
