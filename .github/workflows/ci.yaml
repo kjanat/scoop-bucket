@@ -46,7 +46,7 @@ jobs:
               $manifest = Get-Content -Raw $file.FullName | ConvertFrom-Json
               $target = $manifest.architecture.$arch
               if (!$target) { continue }
-              if ($target.url -notmatch "/releases/download/(?:rshellcheck-)?v$([regex]::Escape($manifest.version))/") {
+              if ($target.url -notmatch "/releases/download/(?:rshellcheck-v|v)?$([regex]::Escape($manifest.version))/") {
                 throw "Version mismatch in $file ($arch)"
               }
               pwsh -NoProfile -File $scoop install --no-update-scoop --arch $arch $file.FullName

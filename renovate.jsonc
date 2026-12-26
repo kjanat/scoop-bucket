@@ -8,11 +8,11 @@
             "customType": "regex",
             "description": "Track each Scoop version and its Windows release assets, including versioned extraction directories.",
             "managerFilePatterns": [
-                "/^bucket/(envctl|fsql|rshellcheck|runner|shellcheck|svg)\\.json$/"
+                "/^bucket/(envctl|fsql|kprint|rshellcheck|runner|shellcheck|svg)\\.json$/"
             ],
             "matchStrings": [
                 "\"version\": \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\",\\s+\"homepage\": \"https://github\\.com/(?<depName>[\\w-]+/[\\w-]+)\"",
-                "\"url\": \"https://github\\.com/(?<depName>[\\w-]+/[\\w-]+)/releases/download/(?:rshellcheck-)?v(?<currentValue>\\d+\\.\\d+\\.\\d+)/(?<asset>[\\w.-]+)(?:#/[\\w.-]+)?\",\\s+\"hash\": \"(?<currentDigest>[a-f0-9]{64})\"(?:,\\s+\"extract_dir\": \"[\\w.-]+\")?"
+                "\"url\": \"https://github\\.com/(?<depName>[\\w-]+/[\\w-]+)/releases/download/(?:rshellcheck-v|v)?(?<currentValue>\\d+\\.\\d+\\.\\d+)/(?<asset>[\\w.-]+)(?:#/[\\w.-]+)?\",\\s+\"hash\": \"(?<currentDigest>[a-f0-9]{64})\"(?:,\\s+\"extract_dir\": \"[\\w.-]+\")?"
             ],
             "packageNameTemplate": "{{#if asset}}{{{replace currentValue 'VERSION' asset}}}{{else}}{{{depName}}}{{/if}}",
             "registryUrlTemplate": "https://api.github.com/repos/{{{depName}}}/releases?per_page=10",
@@ -23,7 +23,7 @@
     "customDatasources": {
         "scoop": {
             "transformTemplates": [
-                "[ $[draft = false and prerelease = false and $contains(tag_name, /^(rshellcheck-)?v[0-9]+\\.[0-9]+\\.[0-9]+$/)].{\"version\": $substringAfter(tag_name, \"v\"), \"releaseTimestamp\": published_at, \"assets\": assets} ]",
+                "[ $[draft = false and prerelease = false and $contains(tag_name, /^(rshellcheck-v|v)?[0-9]+\\.[0-9]+\\.[0-9]+$/)].{\"version\": $replace(tag_name, /^(rshellcheck-v|v)/, \"\"), \"releaseTimestamp\": published_at, \"assets\": assets} ]",
                 "($key := \"{{{packageName}}}\"; {\"releases\": [ $.($v := version; $file := $replace($key, \"VERSION\", $v); $asset := assets[name = $file and $contains(digest, /^sha256:[a-f0-9]{64}$/)][0]; $contains($key, \"/\") or $exists($asset) ? {\"version\": $v, \"releaseTimestamp\": releaseTimestamp, \"digest\": $substringAfter($asset.digest, \"sha256:\")} : ()) ]})"
             ]
         }
@@ -43,7 +43,8 @@
             ],
             "matchDepNames": [
                 "kjanat/envctl",
-                "kjanat/fsql"
+                "kjanat/fsql",
+                "kjanat/kprint"
             ],
             "minimumGroupSize": 3
         },

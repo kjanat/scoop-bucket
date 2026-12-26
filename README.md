@@ -16,6 +16,7 @@ scoop install kjanat/actionlint
 | [actionlint](bucket/actionlint.json) | `actionlint` | x86, x64, ARM64 |
 | [envctl](bucket/envctl.json) | `envctl` | x64, ARM64 |
 | [fsql](bucket/fsql.json) | `fsql` | x64, ARM64 |
+| [kprint](bucket/kprint.json) | `kprint` | x64, ARM64 |
 | [rshellcheck](bucket/rshellcheck.json) | `rshellcheck` | x86, x64, ARM64 |
 | [runner](bucket/runner.json) | `runner`, `run` | x86, x64, ARM64 |
 | [shellcheck](bucket/shellcheck.json) | `shellcheck` | x64 |
