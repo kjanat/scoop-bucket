@@ -38,7 +38,7 @@ actionlint -completion powershell | Out-String | Invoke-Expression
 [GoReleaser][goreleaser] publishes [actionlint][actionlint] directly. Change its manifest
 in the upstream `.goreleaser.yaml`.
 
-[Renovate](renovate.json) opens one PR per other package. Each group includes the version
+[Renovate](renovate.jsonc) opens one PR per other package. Each group includes the version
 and one URL and SHA-256 pair per architecture. The digest comes from the matching GitHub
 release asset. Keep the version next to the homepage and each URL next to its hash and
 optional extraction directory so Renovate can update them together.
