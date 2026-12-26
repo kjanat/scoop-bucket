@@ -1,29 +1,21 @@
 {
     "version": "1.17.1",
+    "homepage": "https://github.com/kjanat/actionlint",
+    "description": "Static checker for GitHub Actions workflow files",
+    "license": "MIT",
     "architecture": {
         "32bit": {
             "url": "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint_1.17.1_windows_386.zip",
-            "bin": [
-                "actionlint.exe"
-            ],
             "hash": "746e274b3bdf596cb2f84200dd01cecd39b35d70fe051da9d0e1f0111e2c2db1"
         },
         "64bit": {
             "url": "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint_1.17.1_windows_amd64.zip",
-            "bin": [
-                "actionlint.exe"
-            ],
             "hash": "7a0e1a2466029df6b57e0e2690951a05339d05155fb7a4be80a8b14dc81586b8"
         },
         "arm64": {
             "url": "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint_1.17.1_windows_arm64.zip",
-            "bin": [
-                "actionlint.exe"
-            ],
             "hash": "dda77255d828995bdb64acc7c42278fb0143703f0775c1cf293b31dff370076b"
         }
     },
-    "homepage": "https://actionlint.kjanat.dev",
-    "license": "MIT",
-    "description": "Static checker for GitHub Actions workflow files"
+    "bin": "actionlint.exe"
 }

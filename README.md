@@ -24,7 +24,7 @@ scoop install kjanat/actionlint
 
 `scoop install actionlint` without the bucket prefix resolves to the `actionlint` in
 Scoop's main bucket, which is the upstream project. Use `kjanat/actionlint` for this
-fork.
+fork. [Actionlint](https://actionlint.kjanat.dev) needs Git on `PATH` for action discovery.
 
 ## Tab completion
 
@@ -36,10 +36,7 @@ actionlint -completion powershell | Out-String | Invoke-Expression
 
 ## How manifests get here
 
-[GoReleaser][goreleaser] publishes [actionlint][actionlint] directly. Change its manifest
-in the upstream `.goreleaser.yaml`.
-
-[Renovate](renovate.jsonc) opens one PR per other package. Each group includes the version
+[Renovate](renovate.jsonc) opens one PR per package. Each group includes the version
 and one URL and SHA-256 pair per architecture. The digest comes from the matching GitHub
 release asset. Keep the version next to the homepage and each URL next to its hash and
 optional extraction directory so Renovate can update them together.
@@ -51,6 +48,3 @@ with Scoop and runs the x64 commands.
 ## License
 
 [MIT](LICENSE). Each package carries its own license, named in its manifest.
-
-[actionlint]: https://github.com/kjanat/actionlint
-[goreleaser]: https://goreleaser.com/customization/scoop/
