@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "homepage": "https://github.com/kjanat/fsql",
+    "description": "Query and modify files with SQL",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/kjanat/fsql/releases/download/v0.2.0/fsql-x86_64-pc-windows-msvc.exe#/fsql.exe",
+            "hash": "8e764b91f418c834b11a42aedb1d022be69bca99ae9d8e49992df2f335121801"
+        },
+        "arm64": {
+            "url": "https://github.com/kjanat/fsql/releases/download/v0.2.0/fsql-aarch64-pc-windows-msvc.exe#/fsql.exe",
+            "hash": "0ec1735f33765cdecadaab1b626417e169a1d7e5df83f95277a2ba6185e6ea88"
+        }
+    },
+    "bin": "fsql.exe"
+}

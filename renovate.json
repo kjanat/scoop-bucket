@@ -2,5 +2,80 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
         "config:recommended"
+    ],
+    "customManagers": [
+        {
+            "customType": "regex",
+            "description": "Track each Scoop version and its Windows release assets, including versioned extraction directories.",
+            "managerFilePatterns": [
+                "/^bucket/(envctl|fsql|rshellcheck|runner|shellcheck|svg)\\.json$/"
+            ],
+            "matchStrings": [
+                "\"version\": \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\",\\s+\"homepage\": \"https://github\\.com/(?<depName>[\\w-]+/[\\w-]+)\"",
+                "\"url\": \"https://github\\.com/(?<depName>[\\w-]+/[\\w-]+)/releases/download/(?:rshellcheck-)?v(?<currentValue>\\d+\\.\\d+\\.\\d+)/(?<asset>[\\w.-]+)(?:#/[\\w.-]+)?\",\\s+\"hash\": \"(?<currentDigest>[a-f0-9]{64})\"(?:,\\s+\"extract_dir\": \"[\\w.-]+\")?"
+            ],
+            "packageNameTemplate": "{{#if asset}}{{{replace currentValue 'VERSION' asset}}}{{else}}{{{depName}}}{{/if}}",
+            "registryUrlTemplate": "https://api.github.com/repos/{{{depName}}}/releases?per_page=10",
+            "datasourceTemplate": "custom.scoop",
+            "versioningTemplate": "semver"
+        }
+    ],
+    "customDatasources": {
+        "scoop": {
+            "transformTemplates": [
+                "[ $[draft = false and prerelease = false and $contains(tag_name, /^(rshellcheck-)?v[0-9]+\\.[0-9]+\\.[0-9]+$/)].{\"version\": $substringAfter(tag_name, \"v\"), \"releaseTimestamp\": published_at, \"assets\": assets} ]",
+                "($key := \"{{{packageName}}}\"; {\"releases\": [ $.($v := version; $file := $replace($key, \"VERSION\", $v); $asset := assets[name = $file and $contains(digest, /^sha256:[a-f0-9]{64}$/)][0]; $contains($key, \"/\") or $exists($asset) ? {\"version\": $v, \"releaseTimestamp\": releaseTimestamp, \"digest\": $substringAfter($asset.digest, \"sha256:\")} : ()) ]})"
+            ]
+        }
+    },
+    "packageRules": [
+        {
+            "matchDatasources": [
+                "custom.scoop"
+            ],
+            "groupName": "{{depName}} Scoop manifest",
+            "minimumGroupSize": 4,
+            "automerge": false
+        },
+        {
+            "matchDatasources": [
+                "custom.scoop"
+            ],
+            "matchDepNames": [
+                "kjanat/envctl",
+                "kjanat/fsql"
+            ],
+            "minimumGroupSize": 3
+        },
+        {
+            "matchDatasources": [
+                "custom.scoop"
+            ],
+            "matchDepNames": [
+                "koalaman/shellcheck"
+            ],
+            "minimumGroupSize": 2
+        },
+        {
+            "matchDatasources": [
+                "custom.scoop"
+            ],
+            "matchDepNames": [
+                "kjanat/*"
+            ],
+            "matchJsonata": [
+                "$not(isVulnerabilityAlert = true)"
+            ],
+            "schedule": [],
+            "minimumReleaseAge": null,
+            "dependencyDashboardApproval": false,
+            "prCreation": "immediate",
+            "prHourlyLimit": 0,
+            "prConcurrentLimit": 0,
+            "automerge": true,
+            "automergeType": "pr",
+            "platformAutomerge": false,
+            "automergeStrategy": "squash"
+        }
     ]
 }

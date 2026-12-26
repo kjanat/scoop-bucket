@@ -31,3 +31,30 @@ jobs:
           }
           $result = Invoke-Pester -Configuration $config
           exit $result.FailedCount
+      - name: Install manifests for every listed architecture
+        if: matrix.shell == 'pwsh'
+        run: |
+          $scoop = Resolve-Path ./scoop/bin/scoop.ps1
+          $env:SCOOP = Join-Path $env:RUNNER_TEMP 'scoop'
+          pwsh -NoProfile -File $scoop config use_external_7zip true
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($file in Get-ChildItem ./scoop-bucket/bucket/*.json) {
+            $manifest = Get-Content -Raw $file.FullName | ConvertFrom-Json
+            foreach ($target in $manifest.architecture.PSObject.Properties) {
+              $arch = $target.Name
+              $env:SCOOP = Join-Path $env:RUNNER_TEMP "scoop-$arch"
+              if (!$target.Value.url.Contains("/releases/download/") -or !$target.Value.url.Contains("v$($manifest.version)/")) {
+                throw "Version mismatch in $file ($arch)"
+              }
+              pwsh -NoProfile -File $scoop install --no-update-scoop --arch $arch $file.FullName
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+              foreach ($bin in ($target.Value.bin ?? $manifest.bin)) {
+                $shim = Join-Path $env:SCOOP "shims/$bin"
+                if (!(Test-Path $shim)) { throw "Missing $shim" }
+                if ($arch -eq '64bit') {
+                  & $shim --version
+                  if ($LASTEXITCODE) { throw "$bin --version failed" }
+                }
+              }
+            }
+          }
