@@ -24,7 +24,7 @@
         "scoop": {
             "transformTemplates": [
                 "[ $[draft = false and prerelease = false and $contains(tag_name, /^(rshellcheck-v|v)?[0-9]+\\.[0-9]+\\.[0-9]+$/)].{\"version\": $replace(tag_name, /^(rshellcheck-v|v)/, \"\"), \"releaseTimestamp\": published_at, \"assets\": assets} ]",
-                "($key := \"{{{packageName}}}\"; {\"releases\": [ $.($v := version; $file := $replace($key, \"VERSION\", $v); $asset := assets[name = $file and $contains(digest, /^sha256:[a-f0-9]{64}$/)][0]; $contains($key, \"/\") or $exists($asset) ? {\"version\": $v, \"releaseTimestamp\": releaseTimestamp, \"digest\": $substringAfter($asset.digest, \"sha256:\")} : ()) ]})"
+                "($key := \"{{{packageName}}}\"; {\"releases\": [ $.($v := version; $file := $replace($key, \"VERSION\", $v); $asset := assets[name = $file and $type(digest) = \"string\"][$contains(digest, /^sha256:[a-f0-9]{64}$/)][0]; $contains($key, \"/\") or $exists($asset) ? {\"version\": $v, \"releaseTimestamp\": releaseTimestamp, \"digest\": $substringAfter($asset.digest, \"sha256:\")} : ()) ]})"
             ]
         }
     },
