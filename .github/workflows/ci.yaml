@@ -15,14 +15,16 @@ jobs:
       matrix: { shell: [powershell, pwsh] }
     defaults: { run: { shell: "${{ matrix.shell }}" } }
     steps:
-      # Two commits: in CI the harness validates only the manifests the push changed.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { path: scoop-bucket, fetch-depth: 2, persist-credentials: false }
+        with: { path: scoop-bucket, persist-credentials: false }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { repository: ScoopInstaller/Scoop, ref: b588a06e41d920d2123ec70aee682bae14935939, path: scoop, persist-credentials: false }
       - uses: potatoqualitee/psmodulecache@6ddbb51013cf9f558d8c6346aba1b82e4fd1d969 # v6.4
         with: { modules-to-cache: "BuildHelpers, Pester", shell: "${{ matrix.shell }}" }
       - name: Run Scoop's bucket tests
+        # Scoop's CI mode selects changed JSON files, an empty set on config-only PRs.
+        # Its full-suite mode checks every manifest under bucket/.
+        env: { CI: "false" }
         run: |
           $env:SCOOP_HOME = Convert-Path (Join-Path $PWD 'scoop')
           $config = New-PesterConfiguration -Hashtable @{
@@ -30,7 +32,7 @@ jobs:
             Output = @{ Verbosity = 'Detailed' }
           }
           $result = Invoke-Pester -Configuration $config
-          exit $result.FailedCount
+          if ($result.Result -ne 'Passed') { exit 1 }
       - name: Install manifests for every listed architecture
         if: matrix.shell == 'pwsh'
         run: |
