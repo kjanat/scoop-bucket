@@ -1,5 +1,5 @@
 {
-    "$schema": "https://dprint.dev/schemas/v0.json",
+    "$schema": "https://raw.githubusercontent.com/kjanat/kjanat/refs/heads/master/schemas/dprint.schema.json",
     // Scoop's bucket tests reject tabs in leading whitespace, and GoReleaser writes
     // manifests with four spaces. .gitattributes checks text out as CRLF.
     "useTabs": false,
@@ -12,7 +12,9 @@
         "spaceAroundPipe": true,
         "spaceAfterSeparator": true
     },
-    "json": {},
+    "json": {
+        "newLineKind": "crlf"
+    },
     "markdown": {
         "emphasisKind": "asterisks",
         "lineWidth": 100,
