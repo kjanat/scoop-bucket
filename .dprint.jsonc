@@ -24,7 +24,7 @@
     },
     "plugins": [
         "https://plugins.dprint.dev/kjanat/pwsh-0.2.0.wasm",
-        "npm:@dprint/json@0.23.0",
+        "npm:@dprint/json@0.28.3",
         "npm:@dprint/markdown@0.23.3",
         "npm:dprint-plugin-yaml@0.6.0"
     ]
