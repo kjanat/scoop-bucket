@@ -26,6 +26,14 @@ jobs:
         # Its full-suite mode checks every manifest under bucket/.
         env: { CI: "false" }
         run: |
+          # Renovate must see identical manifest bytes in Git and in the checkout.
+          foreach ($path in git -C scoop-bucket ls-files -- 'bucket/*.json') {
+            $blob = git -C scoop-bucket rev-parse "HEAD:${path}"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $worktree = git -C scoop-bucket hash-object --no-filters -- $path
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            if ($blob -ne $worktree) { throw "Git transforms manifest bytes: $path" }
+          }
           $env:SCOOP_HOME = Convert-Path (Join-Path $PWD 'scoop')
           $config = New-PesterConfiguration -Hashtable @{
             Run    = @{ Path = (Join-Path $PWD 'scoop-bucket'); PassThru = $true }

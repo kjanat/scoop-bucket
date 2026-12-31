@@ -1,3 +1,6 @@
-# Scoop is Windows-only, so text files are checked out with CRLF; the repository
-# stores LF. Scoop's own bucket tests require CRLF in the working tree.
+# Scoop's bucket tests require CRLF in the working tree.
 * text=auto eol=crlf
+
+# Renovate extracts from the checkout but can apply replacements to Git blobs.
+# Store manifests as CRLF so both representations have identical bytes.
+bucket/*.json -text !eol
